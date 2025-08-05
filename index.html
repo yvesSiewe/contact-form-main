@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <title>Frontend Mentor | Contact form</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  
+</head>
+<body class="flex flex-col justify-center items-center">
+  <div class="flex flex-col success-cont p-5 rounded-md gap-2">
+    <div class="flex flex-row gap-2 text-white">
+      <img src="./assets/images/icon-success-check.svg" alt=""> <span>Message Sent!</span>
+    </div>
+    <p>Thanks for completing the form. We'll be in touch soon!</p>
+  </div>
+  <main class="flex flex-col bg-white p-6 rounded-lg gap-4">
+    <h2 class="text-2xl">
+      Contact Us
+    </h2>
+    <form action="" class="flex flex-col gap-3 ">
+      <div class="flex flex-col gap-2 md:flex-row">
+        <div class="flex flex-col gap-1 md:w-1/2">
+          <label for="" class="label">First Name</label>
+          <input type="text" class="h-10 rounded-md border-1">
+          <span class="error">This field is required</span>
+        </div>
+        <div class="flex flex-col gap-1 md:w-1/2">
+          <label for="" class="label">Last Name</label>
+          <input type="text" class="h-10 rounded-md border-1">
+          <span class="error">This field is required</span>
+        </div>
+      </div>
+      <div class="flex flex-col gap-1">
+        <label for="" class="label">Email Address</label>
+        <input type="email" class="h-10 rounded-md  border-1">
+        <span class="error">This field is required</span>
+      </div>
+      <div class="flex flex-col gap-1">
+        <label for="" class="label">Query Type</label>
+        <div class="flex flex-col gap-2 md:flex-row">
+          <label for="type-general" class="type group flex items-center gap-3 px-4 h-12 rounded-md border border-gray-300 md:w-1/2 transition-all duration-200 cursor-pointer hover:border-blue-400 hover:bg-blue-50 peer-checked:bg-blue-100">
+            <input class="hidden peer" type="radio" value="general" name="type" id="type-general" />
+
+            <!-- Bouton radio visuel -->
+            <div class="grand w-5 h-5 rounded-full border-2 border-gray-400 flex items-center justify-center transition-all peer-checked:border-blue-600">
+              <div class="petit w-2.5 h-2.5 rounded-full bg-blue-600 "></div>
+            </div>
+
+            <!-- Texte -->
+            <span class="text-sm text-gray-700 font-medium">
+              General Enquiry
+            </span>
+          </label>
+          <label for="type-support" class="type group flex items-center gap-3 px-4 h-12 rounded-md border border-gray-300 md:w-1/2 transition-all duration-200 cursor-pointer hover:border-blue-400 hover:bg-blue-50">
+            <input class="hidden peer" type="radio" value="general" name="type" id="type-support" />
+
+            <!-- Bouton radio visuel -->
+            <div class="grand w-5 h-5 rounded-full border-2 border-gray-400 flex items-center justify-center transition-all ">
+              <div class="petit w-2.5 h-2.5 rounded-full bg-blue-600 "></div>
+            </div>
+
+            <!-- Texte -->
+            <span class="text-sm text-gray-700 font-medium">
+             Support Request
+            </span>
+          </label>   
+        </div>
+        <span class="error pep">Please select a query type</span>
+      </div>
+      <div class="flex flex-col gap-1">
+        <label for="message" class="label">Message</label>
+        <textarea name="text" cols="10" rows="5" id="message" class="rounded-md"></textarea>
+        <span class="error">This field is required</span>
+      </div>
+      <label for="team" class="flex gap-3 items-center cursor-pointer transition-all">
+        <!-- Checkbox caché -->
+        <input type="checkbox" name="team" id="team" class=" hidden peer" />
+
+        <!-- Boîte personnalisée -->
+        <div class="bloc w-4 h-4 border-1 border-gray-400 flex items-center justify-center transition-all">
+          <!-- Check visuel (visible uniquement si coché) -->
+          <img src="./assets/images/icon-checkbox-check.svg" alt="">
+        </div>
+
+        <!-- Texte (couleur constante) -->
+        <span class="text-sm text-gray-700 font-medium">
+          I consent to being contacted by the team
+        </span>
+      </label>
+      <span class="error">To submit this form, please consent to being contacted</span>
+      <input type="submit" value="Submit" class="rounded-md p-2">
+    </form>
+  </main>
+  <script src="./script.js"></script>
+</body>
+</html>

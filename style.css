@@ -1,0 +1,113 @@
+:root{
+    --White: hsl(0, 0%, 100%);
+    --Grey_500: hsl(186, 15%, 59%);  /* (medium) */
+    --Grey_900: hsl(187, 24%, 22%); /* (darker) */
+    --Green_200 : hsl(148, 38%, 91%); /* (lighter) */
+    --Green_600 : hsl(169, 82%, 27%); /* (medium) */
+    --Red: hsl(0, 66%, 54%);
+}
+main{
+    max-width: 100%;
+    width: 600px;
+}
+h2{
+    font-weight: 600;
+}
+body{
+    height: 100vh;
+    padding: 1rem;
+    background-color: var(--Green_200);
+}
+input[type='submit']{
+    background-color: var(--Green_600);
+    color: var(--White);
+    cursor: pointer;
+}
+input, textarea, .type{
+    border-color: var(--Grey_500);
+    
+}
+input[type='text'], input[type='email'], textarea{
+    padding-left: 10px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+   
+}
+
+input[type='text'], input[type='email'], textarea, .type{
+    border: 1px solid var(--Grey_900);
+}
+.type{
+    padding-left: 0.5rem;
+}
+.error{
+    display: none;
+    color: var(--Red);
+}
+.label::after{
+    content: "*";
+    color: var(--Green_600);
+    margin-left: 0.5rem;
+}
+.team:checked{
+    background-color: var(--Green_600);
+}
+/* Cache l'input radio natif */
+input[type="radio"].hidden {
+  display: none;
+}
+
+
+.petit{
+    opacity: 0;
+    transition: all 0.3ms ;
+}
+
+input[type='text']:focus, input[type='email']:focus, textarea:focus{
+    border-color: var(--Green_600);
+    outline: none;
+}
+
+input[type="radio"]:checked + .grand{
+    border-color: var(--Green_600);
+}
+input[type="radio"]:checked + .grand .petit {
+  opacity: 1;
+  background-color: var(--Green_600);
+}
+
+.checkbox:checked + div{
+    background-color: var(--Grey_600);
+}
+.type:has(input:checked) {
+  background-color: var(--Green_200); /* bg-blue-100 */
+  border-color: var(--Green_600);     /* border-blue-400 (optionnel) */
+}
+.bloc img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: all 0.3ms ease-in-out;
+}
+input[type='checkbox']:checked + .bloc img{
+    opacity: 1;
+}
+input.erreur, textarea.erreur{
+    border-color: var(--Red);
+}
+.success-cont{
+    background-color: var(--Grey_900);
+    opacity: 0;
+    visibility: hidden;
+    height: 0px;
+    transition: all 0.3s;
+}
+.success-cont.message{
+    height: auto;
+    opacity: 1;
+    visibility: visible;
+}
+p{
+    color: var(--Grey_500);
+}
